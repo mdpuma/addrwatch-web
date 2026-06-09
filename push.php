@@ -18,7 +18,7 @@ if(in_array($_GET['mac_address'], $CFG['mac_ignore'])) {
 }
 
 // skip if ipv6 address is link local
-if(preg_match("/^fe80:/", $_GET['mac_address'])) {
+if(preg_match("/^fe80:/", $_GET['ip_address'])) {
 	echo "skipping link-local ipv6 address\n";
 	exit;	
 }
