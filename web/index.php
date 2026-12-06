@@ -33,6 +33,14 @@ header('Referrer-Policy: no-referrer');
 				pattern="[0-9A-Fa-f:.\-]*">
 			<div class="invalid-feedback">Only hex digits, ":", "-" and "."</div>
 		</div>
+		<div class="col-sm-2 col-md-2">
+			<label for="vlan_tag" class="form-label">VLAN</label>
+			<input type="text" class="form-control" id="vlan_tag" name="vlan_tag"
+				placeholder="any" maxlength="4" inputmode="numeric" autocomplete="off"
+				pattern="([0-9]|[1-9][0-9]{1,2}|[1-3][0-9]{3}|40[0-8][0-9]|409[0-4])?" list="vlan_list">
+			<datalist id="vlan_list"></datalist>
+			<div class="invalid-feedback">0 – 4094</div>
+		</div>
 		<div class="col-auto">
 			<button type="submit" class="btn btn-primary">Search</button>
 			<button type="button" id="reset" class="btn btn-outline-secondary">Latest</button>
