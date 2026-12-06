@@ -1,6 +1,7 @@
 <?php
 
-// Should be run once a hour
+// Should be run once a hour from crontab: php /path/to/cron.php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 
 include 'config.php';
 
@@ -73,8 +74,8 @@ EOF;
 	if(!mail($CFG['mailto'], $subject, $output)) echo "cant send notify_email\n";
 }
 
-$checked_ips = '';
-$new_pairs = '';
+$checked_ips = [];
+$new_pairs = [];
 $result = $sql->query("SELECT * FROM ".$DB['table']." WHERE tstamp > NOW() - INTERVAL 1 HOUR ORDER by tstamp DESC");
 foreach($result as $row) {
 	if(in_array($row['mac_address'], $CFG['mac_ignore'])) continue;
